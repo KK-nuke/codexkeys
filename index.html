@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CODEXKEYS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CODEXKEYS</h1>
+      <div class="stats">
+        <span>Time: <strong id="timer">00:00</strong></span>
+        <span>WPM: <strong id="wpm">0</strong></span>
+        <span>Accuracy: <strong id="accuracy">100</strong>%</span>
+        <span>Progress: <strong id="page-indicator">1 / 2</strong></span>
+      </div>
+    </header>
+
+    <section class="controls">
+      <input
+        type="text"
+        id="topic-input"
+        placeholder="Topic (e.g., 2 stroke engine)"
+        value="2 stroke engine"
+      />
+      <select id="pages-select">
+        <option value="1">1 Page</option>
+        <option value="2" selected>2 Pages</option>
+        <option value="3">3 Pages</option>
+      </select>
+      <input
+        type="password"
+        id="api-key-input"
+        placeholder="Gemini API key (saved locally)"
+      />
+      <button id="generate-btn" type="button">Load Syllabus</button>
+      <button id="reset-btn" type="button">Restart Page</button>
+    </section>
+
+    <main>
+      <h2 id="chapter-title">Loading...</h2>
+      <div id="typing-area" tabindex="0"></div>
+      <p id="status-hint" class="hint">
+        Click the text area above and start typing. Mistakes lock on the letter until fixed. Press <strong>Enter</strong> when a page ends to move to the next page.
+      </p>
+
+      <section id="recap-card" class="hidden">
+        <h3>Key Takeaways</h3>
+        <ul id="recap-list"></ul>
+      </section>
+    </main>
+
+    <div class="nav-buttons">
+      <button id="prev-btn" type="button">Previous Page</button>
+      <button id="next-btn" type="button">Next Page</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
